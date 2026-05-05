@@ -1,0 +1,17 @@
+# Xcode
+**/xcuserdata/
+**/*.xcuserstate
+**/*.xcworkspace/xcuserdata/
+build/
+DerivedData/
+
+# macOS
+.DS_Store
+*.swp
+
+# Node / npm
+node_modules/
+
+# IDE
+.idea/
+.vscode/

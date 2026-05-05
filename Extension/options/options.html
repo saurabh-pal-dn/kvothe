@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kvothe – Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="options-container">
+    <header class="opt-header">
+      <h1>Kvothe Settings</h1>
+      <p class="opt-subtitle">Configure your BYOK (Bring Your Own Key) LLM connection</p>
+    </header>
+
+    <form id="settingsForm" class="settings-form">
+      <!-- API URL -->
+      <div class="form-group">
+        <label for="apiUrl">API Endpoint URL</label>
+        <input
+          type="url"
+          id="apiUrl"
+          class="form-input"
+          placeholder="https://api.openai.com/v1/chat/completions"
+          autocomplete="off"
+        />
+        <span class="form-hint">
+          OpenAI-compatible chat completions endpoint. Examples:
+          OpenAI, Anthropic (via proxy), Ollama, LM Studio, custom endpoints.
+        </span>
+      </div>
+
+      <!-- API Key -->
+      <div class="form-group">
+        <label for="apiKey">API Key</label>
+        <div class="password-row">
+          <input
+            type="password"
+            id="apiKey"
+            class="form-input"
+            placeholder="sk-..."
+            autocomplete="off"
+          />
+          <button type="button" id="toggleKey" class="toggle-btn" title="Show/Hide">&#128065;</button>
+        </div>
+        <span class="form-hint">
+          Your key is stored locally in Safari's extension storage and never sent anywhere except your configured API endpoint.
+        </span>
+      </div>
+
+      <!-- Model -->
+      <div class="form-group">
+        <label for="model">Model Name</label>
+        <input
+          type="text"
+          id="model"
+          class="form-input"
+          placeholder="gpt-4o-mini"
+          autocomplete="off"
+        />
+        <span class="form-hint">
+          The model identifier your API expects (e.g., gpt-4o, claude-3-haiku, llama3).
+        </span>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button type="submit" id="saveBtn" class="save-btn">Save Settings</button>
+        <button type="button" id="testBtn" class="test-btn">Test Connection</button>
+      </div>
+
+      <!-- Status -->
+      <div id="status" class="status hidden"></div>
+    </form>
+
+    <hr class="divider" />
+
+    <!-- Data Management -->
+    <section class="data-section">
+      <h2>Data Management</h2>
+      <p class="data-note">
+        All data (settings, cached results) is stored locally on your machine using Safari's extension storage.
+        Nothing is sent to third parties except your configured API endpoint.
+      </p>
+      <button type="button" id="clearDataBtn" class="danger-btn">Clear All Stored Data</button>
+    </section>
+
+    <footer class="opt-footer">
+      <p>Kvothe Smart Page Assistant &middot; v1.0.0</p>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

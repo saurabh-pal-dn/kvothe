@@ -1,0 +1,52 @@
+/* content/content.css – Highlight styles injected into pages */
+
+mark.kvothe-highlight {
+  border-radius: 3px;
+  padding: 1px 2px;
+  color: inherit !important;
+  cursor: help;
+  transition: background-color 0.2s ease;
+}
+
+mark.kvothe-highlight:hover {
+  opacity: 0.8;
+}
+
+mark.kvothe-high.kvothe-highlight {
+  background-color: rgba(255, 200, 50, 0.55);
+  border-bottom: 2px solid rgba(200, 140, 0, 0.7);
+}
+
+mark.kvothe-medium.kvothe-highlight {
+  background-color: rgba(130, 200, 255, 0.45);
+  border-bottom: 2px solid rgba(70, 130, 200, 0.6);
+}
+
+mark.kvothe-low.kvothe-highlight {
+  background-color: rgba(180, 180, 180, 0.40);
+  border-bottom: 2px solid rgba(140, 140, 140, 0.5);
+}
+
+/* Highlight count badge (optional floating indicator) */
+#kvothe-highlight-indicator {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 999999;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#kvothe-highlight-indicator.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
